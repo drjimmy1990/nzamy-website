@@ -84,7 +84,7 @@ export function TestimonialsSection() {
                               data-ai-hint={avatar.imageHint}
                               width={64}
                               height={64}
-                              className="rounded-full mx-auto"
+                              className="rounded-full mx-auto object-cover h-16 w-16"
                             />
                           ) : null;
                         })()}
@@ -112,7 +112,7 @@ export function TestimonialsSection() {
                 data-ai-hint={logo.imageHint}
                 width={140}
                 height={40}
-                className="opacity-60 grayscale hover:grayscale-0 hover:opacity-100 transition-all duration-300"
+                className="opacity-60 grayscale hover:grayscale-0 hover:opacity-100 transition-all duration-300 object-contain"
               />
             ))}
           </div>
