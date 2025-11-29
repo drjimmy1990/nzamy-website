@@ -9,5 +9,10 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  return children;
+  return (
+    // The lang and suppressHydrationWarning attributes are managed by Next.js and next-intl
+    <html>
+      <body>{children}</body>
+    </html>
+  );
 }

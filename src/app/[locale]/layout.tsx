@@ -2,15 +2,15 @@ import type { Metadata } from 'next';
 import '../globals.css';
 import { ThemeProvider } from '@/components/theme-provider';
 import { Toaster } from '@/components/ui/toaster';
-import { NextIntlClientProvider } from 'next-intl';
-import { getMessages } from 'next-intl/server';
+import { NextIntlClientProvider, useMessages } from 'next-intl';
+import { getLocale, getMessages } from 'next-intl/server';
 
 export const metadata: Metadata = {
   title: 'Nizamy Digital Law',
   description: 'Artful legal craftsmanship for the digital age.',
 };
 
-export default async function RootLayout({
+export default async function LocaleLayout({
   children,
   params: {locale}
 }: Readonly<{
@@ -18,8 +18,9 @@ export default async function RootLayout({
   params: {locale: string};
 }>) {
   const messages = await getMessages();
+  
   return (
-    <html lang={locale} dir={locale === 'ar' ? 'rtl' : 'ltr'} suppressHydrationWarning>
+    <div lang={locale} dir={locale === 'ar' ? 'rtl' : 'ltr'}>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
@@ -38,6 +39,6 @@ export default async function RootLayout({
           </ThemeProvider>
         </NextIntlClientProvider>
       </body>
-    </html>
+    </div>
   );
 }
