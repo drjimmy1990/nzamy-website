@@ -40,7 +40,8 @@ export function Header() {
   }, []);
 
   const handleLocaleChange = (newLocale: string) => {
-    router.replace(`/${newLocale}${pathname}`);
+    const newPath = pathname.replace(`/${locale}`, `/${newLocale}`);
+    router.replace(newPath);
   };
 
   return (
