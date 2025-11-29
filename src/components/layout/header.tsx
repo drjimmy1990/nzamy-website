@@ -40,7 +40,9 @@ export function Header() {
   }, []);
 
   const handleLocaleChange = (newLocale: string) => {
-    const newPath = pathname.replace(`/${locale}`, `/${newLocale}`);
+    // The pathname from next/navigation includes the locale, so we need to remove it.
+    const currentPathWithoutLocale = pathname.replace(`/${locale}`, '');
+    const newPath = `/${newLocale}${currentPathWithoutLocale || '/'}`;
     router.replace(newPath);
   };
 
