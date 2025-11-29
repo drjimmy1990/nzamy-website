@@ -7,7 +7,7 @@ import {
   PenSquare,
   ArrowRight,
 } from 'lucide-react';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { Button } from '../ui/button';
 import { useTranslations } from 'next-intl';
 
@@ -52,11 +52,11 @@ export function ServicesSection() {
               <CardContent className="flex-grow">
                 <p className="text-sm text-muted-foreground">{service.description}</p>
               </CardContent>
-              <div className="p-6 pt-0">
+              <CardFooter>
                  <Button variant="ghost" className="text-primary hover:text-primary p-0">
                   {t('learnMore')} <ArrowRight className="ms-2 h-4 w-4" />
                 </Button>
-              </div>
+              </CardFooter>
             </Card>
           ))}
         </div>

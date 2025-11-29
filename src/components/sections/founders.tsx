@@ -34,10 +34,10 @@ export function FoundersSection() {
           {founders.map((founder) => {
             const image = PlaceHolderImages.find(p => p.id === founder.imageId);
             return (
-              <Card key={founder.name} className="overflow-hidden shadow-lg transform transition-all duration-300 hover:scale-105 hover:shadow-xl">
-                <div className="flex flex-col sm:flex-row">
+              <Card key={founder.name} className="flex flex-col overflow-hidden shadow-lg transform transition-all duration-300 hover:scale-105 hover:shadow-xl">
+                <div className="flex flex-col sm:flex-row flex-1">
                   {image && (
-                    <div className="relative w-full h-64 sm:w-1/3 sm:h-auto">
+                    <div className="relative w-full sm:w-1/3 aspect-[3/4]">
                       <Image
                         src={image.imageUrl}
                         alt={founder.name}
@@ -47,12 +47,12 @@ export function FoundersSection() {
                       />
                     </div>
                   )}
-                  <div className="flex-1">
+                  <div className="flex flex-1 flex-col">
                     <CardHeader>
                       <CardTitle className="font-headline text-2xl">{founder.name}</CardTitle>
                       <CardDescription className="text-accent font-semibold">{founder.title}</CardDescription>
                     </CardHeader>
-                    <CardContent>
+                    <CardContent className="flex-grow">
                       <p className="text-sm text-muted-foreground">{founder.bio}</p>
                     </CardContent>
                   </div>
