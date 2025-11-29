@@ -3,15 +3,22 @@
 //
 // For more information, see:
 // https://nextjs.org/docs/app/building-your-application/routing/pages-and-layouts
+import { getLocale } from 'next-intl/server';
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const locale = await getLocale();
   return (
     // The lang and suppressHydrationWarning attributes are managed by Next.js and next-intl
-    <html>
+    <html lang={locale} dir={locale === 'ar' ? 'rtl' : 'ltr'}>
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=PT+Sans:wght@400;700&family=Cairo:wght@400;700&display=swap" rel="stylesheet" />
+      </head>
       <body>{children}</body>
     </html>
   );
