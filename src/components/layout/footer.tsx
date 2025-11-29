@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Scales, Twitter, Linkedin, Facebook } from "lucide-react";
+import { Scale, Twitter, Linkedin, Facebook } from "lucide-react";
 
 const quickLinks = [
   { href: "#services", label: "Services" },
@@ -20,7 +20,7 @@ export function Footer() {
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           <div className="space-y-4">
             <Link href="/" className="flex items-center gap-2">
-              <Scales className="h-8 w-8 text-primary" />
+              <Scale className="h-8 w-8 text-primary" />
               <span className="text-2xl font-bold font-headline">Nizamy</span>
             </Link>
             <p className="text-sm">

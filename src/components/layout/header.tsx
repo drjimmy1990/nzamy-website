@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import { Scales, Menu, X } from "lucide-react";
+import { Scale, Menu, X } from "lucide-react";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { SmartConsultation } from "@/components/smart-consultation";
 import { Button } from "@/components/ui/button";
@@ -36,7 +36,7 @@ export function Header() {
     >
       <div className="container mx-auto flex h-20 items-center justify-between px-4 md:px-6">
         <Link href="/" className="flex items-center gap-2" onClick={() => setIsMenuOpen(false)}>
-          <Scales className="h-8 w-8 text-primary" />
+          <Scale className="h-8 w-8 text-primary" />
           <span className="text-2xl font-bold font-headline">Nizamy</span>
         </Link>
         
