@@ -102,19 +102,28 @@ export function TestimonialsSection() {
         </Carousel>
 
         <div className="mt-20">
-          <p className="text-center text-sm text-muted-foreground uppercase tracking-widest mb-6">{t('trustedBy')}</p>
-          <div className="flex flex-wrap items-center justify-center gap-x-12 gap-y-6">
-            {clientLogos.map(logo => (
-              <Image
-                key={logo.id}
-                src={logo.imageUrl}
-                alt={logo.description}
-                data-ai-hint={logo.imageHint}
-                width={140}
-                height={40}
-                className="opacity-60 grayscale hover:grayscale-0 hover:opacity-100 transition-all duration-300 object-contain"
-              />
-            ))}
+          <p className="text-center text-sm text-muted-foreground uppercase tracking-widest mb-8">{t('trustedBy')}</p>
+          <div
+            className="relative w-full overflow-hidden"
+            style={{
+              maskImage: 'linear-gradient(to right, transparent, black 10%, black 90%, transparent)',
+              WebkitMaskImage: 'linear-gradient(to right, transparent, black 10%, black 90%, transparent)',
+            }}
+          >
+            <div className="flex animate-scroll">
+              {[...clientLogos, ...clientLogos].map((logo, index) => (
+                <div key={index} className="flex-shrink-0 w-48 flex justify-center">
+                  <Image
+                    src={logo.imageUrl}
+                    alt={logo.description}
+                    data-ai-hint={logo.imageHint}
+                    width={140}
+                    height={40}
+                    className="opacity-60 grayscale hover:grayscale-0 hover:opacity-100 transition-all duration-300 object-contain"
+                  />
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </div>
