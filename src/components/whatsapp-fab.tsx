@@ -7,13 +7,16 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from '@/components/ui/popover';
+import { useTranslations } from 'next-intl';
 
 const contacts = [
-  { name: 'General Inquiries', number: '923001234567' },
-  { name: 'Support', number: '923007654321' },
+  { nameKey: 'generalInquiries', number: '923001234567' },
+  { nameKey: 'support', number: '923007654321' },
 ];
 
 export function WhatsAppFAB() {
+  const t = useTranslations('WhatsAppFAB');
+
   const openWhatsApp = (number: string) => {
     window.open(`https://wa.me/${number}`, '_blank');
   };
@@ -25,7 +28,7 @@ export function WhatsAppFAB() {
           <Button
             size="icon"
             className="h-14 w-14 rounded-full bg-[#25D366] text-white hover:bg-[#128C7E] shadow-lg transition-transform duration-300 hover:scale-110"
-            aria-label="Open WhatsApp contacts"
+            aria-label={t('ariaLabel')}
           >
             <MessageCircle className="h-8 w-8" />
           </Button>
@@ -33,21 +36,21 @@ export function WhatsAppFAB() {
         <PopoverContent className="w-60" side="top" align="end">
           <div className="grid gap-4">
             <div className="space-y-2">
-              <h4 className="font-medium leading-none font-headline">Contact Us</h4>
+              <h4 className="font-medium leading-none font-headline">{t('title')}</h4>
               <p className="text-sm text-muted-foreground">
-                Click to chat on WhatsApp.
+                {t('description')}
               </p>
             </div>
             <div className="grid gap-2">
               {contacts.map((contact) => (
                 <Button
-                  key={contact.name}
+                  key={contact.nameKey}
                   variant="outline"
                   className="w-full justify-start gap-2"
                   onClick={() => openWhatsApp(contact.number)}
                 >
                   <Phone className="h-4 w-4" />
-                  {contact.name}
+                  {t(contact.nameKey)}
                 </Button>
               ))}
             </div>

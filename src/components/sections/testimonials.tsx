@@ -9,47 +9,47 @@ import {
   CarouselPrevious,
 } from '@/components/ui/carousel';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-
-const testimonials = [
-  {
-    id: 1,
-    name: 'Alice Johnson',
-    industry: 'Tech Startup CEO',
-    avatarId: 'testimonial-1-avatar',
-    rating: 5,
-    review:
-      'Nizamy Digital Law was instrumental in our seed funding round. Their expertise in contract law and negotiation was second to none. Highly professional and incredibly efficient.',
-  },
-  {
-    id: 2,
-    name: 'David Chen',
-    industry: 'E-commerce Founder',
-    avatarId: 'testimonial-2-avatar',
-    rating: 5,
-    review:
-      'As a growing e-commerce business, we needed solid terms of service and privacy policies. The team at Nizamy delivered flawless documents and provided invaluable advice.',
-  },
-  {
-    id: 3,
-    name: 'Maria Rodriguez',
-    industry: 'Freelance Creative',
-    avatarId: 'testimonial-3-avatar',
-    rating: 5,
-    review:
-      'They helped me navigate a complex intellectual property issue with clarity and confidence. I felt empowered and protected throughout the entire process. A fantastic firm for creatives!',
-  },
-];
+import { useTranslations } from 'next-intl';
 
 const clientLogos = PlaceHolderImages.filter(p => p.id.startsWith('testimonial-logo-'));
 
 export function TestimonialsSection() {
+  const t = useTranslations('TestimonialsSection');
+
+  const testimonials = [
+    {
+      id: 1,
+      name: t('testimonial1.name'),
+      industry: t('testimonial1.industry'),
+      avatarId: 'testimonial-1-avatar',
+      rating: 5,
+      review: t('testimonial1.review'),
+    },
+    {
+      id: 2,
+      name: t('testimonial2.name'),
+      industry: t('testimonial2.industry'),
+      avatarId: 'testimonial-2-avatar',
+      rating: 5,
+      review: t('testimonial2.review'),
+    },
+    {
+      id: 3,
+      name: t('testimonial3.name'),
+      industry: t('testimonial3.industry'),
+      avatarId: 'testimonial-3-avatar',
+      rating: 5,
+      review: t('testimonial3.review'),
+    },
+  ];
+
   return (
     <section id="testimonials" className="py-16 md:py-24 bg-secondary">
       <div className="container mx-auto px-4 md:px-6">
         <div className="text-center max-w-3xl mx-auto">
-          <h2 className="text-3xl md:text-4xl font-bold font-headline text-primary">What Our Clients Say</h2>
+          <h2 className="text-3xl md:text-4xl font-bold font-headline text-primary">{t('title')}</h2>
           <p className="mt-4 text-lg text-muted-foreground">
-            We are proud to have earned the trust of a diverse range of clients.
+            {t('subtitle')}
           </p>
         </div>
 
@@ -102,7 +102,7 @@ export function TestimonialsSection() {
         </Carousel>
 
         <div className="mt-20">
-          <p className="text-center text-sm text-muted-foreground uppercase tracking-widest mb-6">Trusted By</p>
+          <p className="text-center text-sm text-muted-foreground uppercase tracking-widest mb-6">{t('trustedBy')}</p>
           <div className="flex flex-wrap items-center justify-center gap-x-12 gap-y-6">
             {clientLogos.map(logo => (
               <Image

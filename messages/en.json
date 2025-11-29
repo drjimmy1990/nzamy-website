@@ -1,0 +1,145 @@
+
+{
+  "Header": {
+    "services": "Services",
+    "about": "About",
+    "testimonials": "Testimonials",
+    "contact": "Contact"
+  },
+  "Footer": {
+    "tagline": "Artful legal craftsmanship for the digital age. We provide expert legal services tailored to your needs.",
+    "quickLinks": {
+      "title": "Quick Links",
+      "services": "Services",
+      "about": "About Us",
+      "testimonials": "Testimonials"
+    },
+    "contact": {
+      "title": "Contact Us",
+      "address": "123 Legal Avenue, Lawsville, LS 45678",
+      "emailLabel": "Email",
+      "phoneLabel": "Phone"
+    },
+    "follow": {
+      "title": "Follow Us"
+    },
+    "copyright": "Nizamy Digital Law. All rights reserved."
+  },
+  "HeroSection": {
+    "title": "Artful Legal Craftsmanship for the Digital Age",
+    "subtitle": "Nizamy provides expert legal services with a modern approach, ensuring your peace of mind in a complex world.",
+    "exploreButton": "Explore Our Services",
+    "contactButton": "Contact Us"
+  },
+  "WhyUsSection": {
+    "title": "Why Choose Nizamy?",
+    "subtitle": "We blend traditional legal wisdom with modern innovation to deliver unparalleled service and results.",
+    "feature1": {
+      "title": "Digital-First Approach",
+      "description": "We leverage technology to provide efficient, accessible, and modern legal solutions."
+    },
+    "feature2": {
+      "title": "Client-Centric Service",
+      "description": "Your goals are our priority. We offer personalized strategies and transparent communication."
+    },
+    "feature3": {
+      "title": "Proven Expertise",
+      "description": "Our team possesses deep knowledge and a track record of success across various legal domains."
+    },
+    "feature4": {
+      "title": "Proactive & Strategic",
+      "description": "We go beyond simple representation, offering proactive advice to prevent future legal issues."
+    }
+  },
+  "ServicesSection": {
+    "title": "Our Legal Services",
+    "subtitle": "Comprehensive legal solutions designed to meet the diverse needs of our clients in the digital era.",
+    "learnMore": "Learn More",
+    "case-studies": {
+      "title": "Case Studies",
+      "description": "In-depth analysis and strategic review of legal precedents and case law to support your position."
+    },
+    "session-attendance": {
+      "title": "Session Attendance",
+      "description": "Professional representation and attendance at hearings, depositions, and mediations."
+    },
+    "advocacy": {
+      "title": "Advocacy & Empowerment",
+      "description": "Vigorous advocacy to protect your rights and empower you with legal knowledge."
+    },
+    "execution-requests": {
+      "title": "Execution Requests",
+      "description": "Efficient handling of legal procedures to enforce judgments and execute court orders."
+    },
+    "contracts": {
+      "title": "Contracts & Agreements",
+      "description": "Expert drafting, review, and negotiation of all types of personal and business contracts."
+    },
+    "legal-writing": {
+      "title": "Legal Writing",
+      "description": "Precise and persuasive legal writing for motions, briefs, and other critical documents."
+    }
+  },
+  "StatsSection": {
+    "completedCases": "Completed Cases",
+    "satisfiedClients": "Satisfied Clients",
+    "contractsDrafted": "Contracts Drafted",
+    "yearsOfExperience": "Years of Experience"
+  },
+  "TestimonialsSection": {
+    "title": "What Our Clients Say",
+    "subtitle": "We are proud to have earned the trust of a diverse range of clients.",
+    "trustedBy": "Trusted By",
+    "testimonial1": {
+      "name": "Alice Johnson",
+      "industry": "Tech Startup CEO",
+      "review": "Nizamy Digital Law was instrumental in our seed funding round. Their expertise in contract law and negotiation was second to none. Highly professional and incredibly efficient."
+    },
+    "testimonial2": {
+      "name": "David Chen",
+      "industry": "E-commerce Founder",
+      "review": "As a growing e-commerce business, we needed solid terms of service and privacy policies. The team at Nizamy delivered flawless documents and provided invaluable advice."
+    },
+    "testimonial3": {
+      "name": "Maria Rodriguez",
+      "industry": "Freelance Creative",
+      "review": "They helped me navigate a complex intellectual property issue with clarity and confidence. I felt empowered and protected throughout the entire process. A fantastic firm for creatives!"
+    }
+  },
+  "FoundersSection": {
+    "title": "Meet Our Founders",
+    "subtitle": "The driving force behind our commitment to legal excellence and innovation.",
+    "founder1": {
+      "name": "Ayesha Khan",
+      "title": "Managing Partner",
+      "bio": "With over a decade of experience in corporate law, Ayesha specializes in M&A and digital asset regulation. She is a visionary leader dedicated to client success."
+    },
+    "founder2": {
+      "name": "Bilal Ahmed",
+      "title": "Head of Litigation",
+      "bio": "Bilal is a seasoned litigator known for his strategic thinking and formidable courtroom presence. He champions client rights with unwavering dedication."
+    }
+  },
+  "WhatsAppFAB": {
+    "ariaLabel": "Open WhatsApp contacts",
+    "title": "Contact Us",
+    "description": "Click to chat on WhatsApp.",
+    "generalInquiries": "General Inquiries",
+    "support": "Support"
+  },
+  "SmartConsultation": {
+    "buttonTitle": "Book a Consultation",
+    "dialogTitle": "AI Smart Consultation",
+    "dialogDescription": "Describe your legal issue, and our AI assistant will guide you to the right service.",
+    "formLabel": "Your Legal Issue",
+    "formPlaceholder": "For example: 'I need help drafting a partnership agreement for my new business.'",
+    "getGuidanceButton": "Get AI Guidance",
+    "analyzingButton": "Analyzing...",
+    "aiRecommendation": "AI Recommendation",
+    "recommendedRoute": "Recommended Route",
+    "reasoning": "Reasoning",
+    "closeButton": "Close",
+    "queryMinLength": "Please describe your legal issue in at least 10 characters.",
+    "unexpectedError": "An unexpected error occurred."
+  }
+}

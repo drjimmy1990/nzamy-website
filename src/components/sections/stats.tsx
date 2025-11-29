@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Briefcase, Heart, FileText, Calendar } from 'lucide-react';
 import { useInView } from 'react-intersection-observer';
+import { useTranslations } from 'next-intl';
 
 interface AnimatedCounterProps {
   end: number;
@@ -45,14 +46,16 @@ function AnimatedCounter({ end, duration = 2000, className }: AnimatedCounterPro
   return <span ref={ref} className={className}>{count.toLocaleString()}+</span>;
 }
 
-const stats = [
-  { icon: Briefcase, value: 350, label: 'Completed Cases' },
-  { icon: Heart, value: 280, label: 'Satisfied Clients' },
-  { icon: FileText, value: 800, label: 'Contracts Drafted' },
-  { icon: Calendar, value: 12, label: 'Years of Experience' },
-];
-
 export function StatsSection() {
+  const t = useTranslations('StatsSection');
+  
+  const stats = [
+    { icon: Briefcase, value: 350, label: t('completedCases') },
+    { icon: Heart, value: 280, label: t('satisfiedClients') },
+    { icon: FileText, value: 800, label: t('contractsDrafted') },
+    { icon: Calendar, value: 12, label: t('yearsOfExperience') },
+  ];
+
   return (
     <section className="py-16 md:py-24 bg-background">
       <div className="container mx-auto px-4 md:px-6">

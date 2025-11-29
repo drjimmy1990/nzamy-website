@@ -29,6 +29,7 @@ import { Bot, Loader2, Sparkles } from 'lucide-react';
 import { type SmartConsultationOutput } from '@/ai/flows/smart-consultation-routing';
 import { Card, CardContent, CardHeader, CardTitle } from './ui/card';
 import { Separator } from './ui/separator';
+import { useTranslations } from 'next-intl';
 
 const formSchema = z.object({
   query: z.string().min(10, {
@@ -37,6 +38,7 @@ const formSchema = z.object({
 });
 
 export function SmartConsultation() {
+  const t = useTranslations('SmartConsultation');
   const [isOpen, setIsOpen] = useState(false);
   const [result, setResult] = useState<SmartConsultationOutput | null>(null);
   const [isLoading, setIsLoading] = useState(false);
@@ -57,7 +59,7 @@ export function SmartConsultation() {
     if (response.success && response.data) {
       setResult(response.data);
     } else {
-      setError(response.error || 'An unexpected error occurred.');
+      setError(response.error || t('unexpectedError'));
     }
     setIsLoading(false);
   }
@@ -72,33 +74,44 @@ export function SmartConsultation() {
     setIsOpen(open);
   };
 
+  const f = useForm<z.infer<typeof formSchema>>({
+    resolver: zodResolver(z.object({
+      query: z.string().min(10, {
+        message: t('queryMinLength'),
+      }),
+    })),
+    defaultValues: {
+      query: '',
+    },
+  });
+
   return (
     <Dialog open={isOpen} onOpenChange={handleOpenChange}>
       <DialogTrigger asChild>
-        <Button size="lg" className="bg-accent text-accent-foreground hover:bg-accent/90 transition-transform duration-300 hover:scale-105">Book a Consultation</Button>
+        <Button size="lg" className="bg-accent text-accent-foreground hover:bg-accent/90 transition-transform duration-300 hover:scale-105">{t('buttonTitle')}</Button>
       </DialogTrigger>
       <DialogContent className="sm:max-w-[425px] md:max-w-[600px] bg-background">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2 text-2xl font-headline">
             <Sparkles className="h-6 w-6 text-accent" />
-            AI Smart Consultation
+            {t('dialogTitle')}
           </DialogTitle>
           <DialogDescription>
-            Describe your legal issue, and our AI assistant will guide you to the right service.
+            {t('dialogDescription')}
           </DialogDescription>
         </DialogHeader>
         <div className="grid gap-4 py-4">
-          <Form {...form}>
-            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+          <Form {...f}>
+            <form onSubmit={f.handleSubmit(onSubmit)} className="space-y-4">
               <FormField
-                control={form.control}
+                control={f.control}
                 name="query"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Your Legal Issue</FormLabel>
+                    <FormLabel>{t('formLabel')}</FormLabel>
                     <FormControl>
                       <Textarea
-                        placeholder="For example: 'I need help drafting a partnership agreement for my new business.'"
+                        placeholder={t('formPlaceholder')}
                         className="resize-none"
                         rows={5}
                         {...field}
@@ -112,10 +125,10 @@ export function SmartConsultation() {
                 {isLoading ? (
                   <>
                     <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                    Analyzing...
+                    {t('analyzingButton')}
                   </>
                 ) : (
-                  'Get AI Guidance'
+                  t('getGuidanceButton')
                 )}
               </Button>
             </form>
@@ -126,17 +139,17 @@ export function SmartConsultation() {
               <CardHeader>
                 <CardTitle className="flex items-center gap-2 font-headline">
                   <Bot className="h-6 w-6" />
-                  AI Recommendation
+                  {t('aiRecommendation')}
                 </CardTitle>
               </CardHeader>
               <CardContent className="space-y-4">
                 <div>
-                  <h4 className="font-semibold">Recommended Route:</h4>
+                  <h4 className="font-semibold">{t('recommendedRoute')}:</h4>
                   <p className="text-accent text-lg font-bold">{result.route}</p>
                 </div>
                 <Separator />
                 <div>
-                  <h4 className="font-semibold">Reasoning:</h4>
+                  <h4 className="font-semibold">{t('reasoning')}:</h4>
                   <p className="text-sm text-muted-foreground">{result.reasoning}</p>
                 </div>
               </CardContent>
@@ -149,7 +162,7 @@ export function SmartConsultation() {
         </div>
         <DialogFooter>
           <DialogClose asChild>
-            <Button variant="outline">Close</Button>
+            <Button variant="outline">{t('closeButton')}</Button>
           </DialogClose>
         </DialogFooter>
       </DialogContent>

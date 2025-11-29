@@ -8,8 +8,11 @@ import { TestimonialsSection } from '@/components/sections/testimonials';
 import { FoundersSection } from '@/components/sections/founders';
 import { WhatsAppFAB } from '@/components/whatsapp-fab';
 import { FadeIn } from '@/components/fade-in';
+import { unstable_setRequestLocale } from 'next-intl/server';
 
-export default function Home() {
+export default function Home({params: {locale}}: {params: {locale: string}}) {
+  unstable_setRequestLocale(locale);
+  
   return (
     <div className="flex min-h-screen flex-col bg-background text-foreground">
       <Header />

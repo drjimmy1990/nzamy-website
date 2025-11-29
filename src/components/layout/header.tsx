@@ -2,22 +2,34 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import { Scale, Menu, X } from "lucide-react";
+import { Scale, Menu, X, Globe } from "lucide-react";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { SmartConsultation } from "@/components/smart-consultation";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-
-const navLinks = [
-  { href: "#services", label: "Services" },
-  { href: "#about", label: "About" },
-  { href: "#testimonials", label: "Testimonials" },
-  { href: "#contact", label: "Contact" },
-];
+import { usePathname, useRouter } from "next-intl/client";
+import { useLocale, useTranslations } from "next-intl";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 
 export function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const t = useTranslations('Header');
+  const pathname = usePathname();
+  const router = useRouter();
+  const locale = useLocale();
+
+  const navLinks = [
+    { href: "#services", label: t('services') },
+    { href: "#about", label: t('about') },
+    { href: "#testimonials", label: t('testimonials') },
+    { href: "#contact", label: t('contact') },
+  ];
 
   useEffect(() => {
     const handleScroll = () => {
@@ -26,6 +38,10 @@ export function Header() {
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+  const handleLocaleChange = (newLocale: string) => {
+    router.replace(pathname, { locale: newLocale });
+  };
 
   return (
     <header
@@ -50,6 +66,22 @@ export function Header() {
 
         <div className="hidden items-center gap-2 md:flex">
           <ThemeToggle />
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button variant="ghost" size="icon">
+                <Globe className="h-[1.2rem] w-[1.2rem]" />
+                <span className="sr-only">Change language</span>
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end">
+              <DropdownMenuItem onClick={() => handleLocaleChange("en")} disabled={locale === "en"}>
+                English
+              </DropdownMenuItem>
+              <DropdownMenuItem onClick={() => handleLocaleChange("ar")} disabled={locale === "ar"}>
+                العربية
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
           <SmartConsultation />
         </div>
 
@@ -71,6 +103,22 @@ export function Header() {
             ))}
             <div className="flex items-center gap-4 mt-4">
               <ThemeToggle />
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button variant="ghost" size="icon">
+                    <Globe className="h-6 w-6" />
+                    <span className="sr-only">Change language</span>
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end">
+                  <DropdownMenuItem onClick={() => handleLocaleChange("en")} disabled={locale === "en"}>
+                    English
+                  </DropdownMenuItem>
+                  <DropdownMenuItem onClick={() => handleLocaleChange("ar")} disabled={locale === "ar"}>
+                    العربية
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
               <SmartConsultation />
             </div>
           </nav>

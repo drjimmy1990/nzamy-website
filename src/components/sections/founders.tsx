@@ -1,30 +1,33 @@
 import Image from 'next/image';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-
-const founders = [
-  {
-    name: 'Ayesha Khan',
-    title: 'Managing Partner',
-    bio: 'With over a decade of experience in corporate law, Ayesha specializes in M&A and digital asset regulation. She is a visionary leader dedicated to client success.',
-    imageId: 'founder-1',
-  },
-  {
-    name: 'Bilal Ahmed',
-    title: 'Head of Litigation',
-    bio: 'Bilal is a seasoned litigator known for his strategic thinking and formidable courtroom presence. He champions client rights with unwavering dedication.',
-    imageId: 'founder-2',
-  },
-];
+import { useTranslations } from 'next-intl';
 
 export function FoundersSection() {
+  const t = useTranslations('FoundersSection');
+
+  const founders = [
+    {
+      name: t('founder1.name'),
+      title: t('founder1.title'),
+      bio: t('founder1.bio'),
+      imageId: 'founder-1',
+    },
+    {
+      name: t('founder2.name'),
+      title: t('founder2.title'),
+      bio: t('founder2.bio'),
+      imageId: 'founder-2',
+    },
+  ];
+
   return (
     <section className="py-16 md:py-24 bg-background">
       <div className="container mx-auto px-4 md:px-6">
         <div className="text-center max-w-3xl mx-auto">
-          <h2 className="text-3xl md:text-4xl font-bold font-headline text-primary">Meet Our Founders</h2>
+          <h2 className="text-3xl md:text-4xl font-bold font-headline text-primary">{t('title')}</h2>
           <p className="mt-4 text-lg text-muted-foreground">
-            The driving force behind our commitment to legal excellence and innovation.
+            {t('subtitle')}
           </p>
         </div>
         <div className="mt-12 grid gap-8 md:grid-cols-2 max-w-4xl mx-auto">
