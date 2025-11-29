@@ -1,8 +1,6 @@
 import type { Metadata } from 'next';
 import '../globals.css';
-import { ThemeProvider } from '@/components/theme-provider';
-import { Toaster } from '@/components/ui/toaster';
-import { NextIntlClientProvider, useMessages } from 'next-intl';
+import { NextIntlClientProvider } from 'next-intl';
 import { getMessages } from 'next-intl/server';
 
 export const metadata: Metadata = {
@@ -20,18 +18,8 @@ export default async function LocaleLayout({
   const messages = await getMessages();
   
   return (
-    <body className="font-body antialiased">
       <NextIntlClientProvider locale={locale} messages={messages}>
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="system"
-          enableSystem
-          disableTransitionOnChange
-        >
-          {children}
-          <Toaster />
-        </ThemeProvider>
+        {children}
       </NextIntlClientProvider>
-    </body>
   );
 }
