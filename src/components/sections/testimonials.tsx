@@ -102,7 +102,7 @@ export function TestimonialsSection() {
         </Carousel>
 
         <div className="mt-20">
-          <p className="text-center text-sm text-muted-foreground uppercase tracking-widest mb-8">{t('trustedBy')}</p>
+          <p className="text-center text-lg font-semibold text-primary uppercase tracking-widest mb-8">{t('trustedBy')}</p>
           <div
             className="relative w-full overflow-hidden"
             style={{
